@@ -1,13 +1,5 @@
 # 🏥 MediStore — Medical Store Management System
 
-🌐 Live Demo
-
-🚀 View Live Application
-
-The application is currently deployed on Vercel and is under active development. The current version focuses on the Angular frontend, with .NET Web API and database integration planned for a future phase.
-
-Live Demo: https://medical-store-system-mocha.vercel.app
-
 > **Development Note:** This application was designed and developed in approximately **3–4 hours** using **Angular** and **Antigravity IDE**, with a focus on modern frontend architecture, reusable components, responsive UI, and production-ready coding practices.
 
 ## 🚀 About the Project
@@ -17,6 +9,14 @@ Live Demo: https://medical-store-system-mocha.vercel.app
 The application is currently focused on the **frontend implementation**. Backend APIs and database integration will be developed as a subsequent phase.
 
 The project is being developed with a scalable architecture so that the frontend can later be seamlessly integrated with a **.NET Web API backend**.
+
+🌐 Live Demo
+
+🚀 View Live Application
+
+The application is currently deployed on Vercel and is under active development. The current version focuses on the Angular frontend, with .NET Web API and database integration planned for a future phase.
+
+Live Demo: https://medical-store-system-mocha.vercel.app
 
 ## ⚡ Development Approach
 
