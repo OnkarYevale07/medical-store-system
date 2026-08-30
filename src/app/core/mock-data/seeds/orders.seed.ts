@@ -1,0 +1,97 @@
+import { OnlineOrder } from '../../models/order.model';
+
+const now = new Date();
+const hoursAgo = (h: number) => new Date(now.getTime() - h * 3600 * 1000).toISOString();
+
+export const INITIAL_ONLINE_ORDERS: OnlineOrder[] = [
+  {
+    id: 1,
+    orderNumber: 'ORD-2026-1045',
+    customerId: 1,
+    customerName: 'Kavya Mehta',
+    customerPhone: '9820112233',
+    customerEmail: 'kavya.mehta@gmail.com',
+    deliveryType: 'Home Delivery',
+    deliveryAddress: 'Flat 402, Green Meadows, Link Road, Goregaon West, Mumbai',
+    deliveryPincode: '400104',
+    items: [
+      {
+        id: 1,
+        medicineId: 1,
+        medicineName: 'Dolo 650 Tablet',
+        dosageForm: 'Tablet',
+        packSize: '15 Tablets (Strip)',
+        quantity: 3,
+        unitPrice: 31.00,
+        totalPrice: 93.00,
+      },
+      {
+        id: 2,
+        medicineId: 6,
+        medicineName: 'Montair-LC Tablet',
+        dosageForm: 'Tablet',
+        packSize: '15 Tablets (Strip)',
+        quantity: 1,
+        unitPrice: 325.00,
+        totalPrice: 325.00,
+      }
+    ],
+    itemCount: 4,
+    subtotal: 418.00,
+    deliveryFee: 40.00,
+    discountAmount: 20.00,
+    grandTotal: 438.00,
+    paymentStatus: 'Paid (Online)',
+    paymentTransactionId: 'UPI-RAZOR-928371829',
+    status: 'New',
+    prescriptionUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=60',
+    isPrescriptionVerified: false,
+    notes: 'Please ring bell twice upon arrival',
+    estimatedDelivery: 'Today, within 2 hours',
+    createdAt: hoursAgo(1),
+    updatedAt: hoursAgo(1),
+  },
+  {
+    id: 2,
+    orderNumber: 'ORD-2026-1044',
+    customerId: 2,
+    customerName: 'Arjun Singh',
+    customerPhone: '9833445566',
+    customerEmail: 'arjun.singh@yahoo.co.in',
+    deliveryType: 'Store Pickup',
+    items: [
+      {
+        id: 3,
+        medicineId: 4,
+        medicineName: 'Glycomet-GP 1 Tablet',
+        dosageForm: 'Tablet',
+        packSize: '15 Tablets (Strip)',
+        quantity: 2,
+        unitPrice: 135.00,
+        totalPrice: 270.00,
+      },
+      {
+        id: 4,
+        medicineId: 5,
+        medicineName: 'Telma 40 Tablet',
+        dosageForm: 'Tablet',
+        packSize: '30 Tablets (Strip)',
+        quantity: 1,
+        unitPrice: 245.00,
+        totalPrice: 245.00,
+      }
+    ],
+    itemCount: 3,
+    subtotal: 515.00,
+    deliveryFee: 0,
+    discountAmount: 25.00,
+    grandTotal: 490.00,
+    paymentStatus: 'Cash on Delivery',
+    status: 'Approved',
+    prescriptionUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=60',
+    isPrescriptionVerified: true,
+    notes: 'Will pick up in the evening around 6 PM',
+    createdAt: hoursAgo(4),
+    updatedAt: hoursAgo(3),
+  }
+];

@@ -1,0 +1,305 @@
+import { Batch } from '../../models/inventory.model';
+
+const now = new Date();
+
+// Helper to format ISO date YYYY-MM-DD
+function addDays(days: number): string {
+  const d = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+  return d.toISOString().split('T')[0];
+}
+
+export const INITIAL_BATCHES: Batch[] = [
+  // Medicine 1: Dolo 650 (High stock, multiple batches)
+  {
+    id: 1,
+    batchNumber: 'DOL-2025-A12',
+    medicineId: 1,
+    medicineName: 'Dolo 650 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2025-01-10',
+    expiryDate: addDays(450), // Healthy: ~15 months
+    initialQuantity: 200,
+    currentQuantity: 145,
+    purchasePrice: 24.50,
+    mrp: 33.60,
+    salePrice: 31.00,
+    rackLocation: 'Rack A - Shelf 1',
+    isActive: true,
+    createdAt: '2025-01-15T10:00:00Z',
+  },
+  {
+    id: 2,
+    batchNumber: 'DOL-2024-X89',
+    medicineId: 1,
+    medicineName: 'Dolo 650 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2024-06-01',
+    expiryDate: addDays(22), // CRITICAL EXPIRY: 22 days left!
+    initialQuantity: 100,
+    currentQuantity: 12,
+    purchasePrice: 23.80,
+    mrp: 33.60,
+    salePrice: 28.00,
+    rackLocation: 'Rack A - Shelf 1',
+    isActive: true,
+    createdAt: '2024-06-15T10:00:00Z',
+  },
+
+  // Medicine 2: Augmentin 625 Duo (Antibiotic)
+  {
+    id: 3,
+    batchNumber: 'AUG-2025-B04',
+    medicineId: 2,
+    medicineName: 'Augmentin 625 Duo Tablet',
+    supplierId: 2,
+    supplierName: 'Apex Health Supply Chain Ltd.',
+    manufactureDate: '2025-02-01',
+    expiryDate: addDays(380), // Healthy
+    initialQuantity: 80,
+    currentQuantity: 62,
+    purchasePrice: 158.00,
+    mrp: 204.50,
+    salePrice: 195.00,
+    rackLocation: 'Rack B - Shelf 2',
+    isActive: true,
+    createdAt: '2025-02-10T11:00:00Z',
+  },
+  {
+    id: 4,
+    batchNumber: 'AUG-2024-K11',
+    medicineId: 2,
+    medicineName: 'Augmentin 625 Duo Tablet',
+    supplierId: 2,
+    supplierName: 'Apex Health Supply Chain Ltd.',
+    manufactureDate: '2024-04-10',
+    expiryDate: addDays(48), // WARNING EXPIRY: 48 days left
+    initialQuantity: 50,
+    currentQuantity: 8,
+    purchasePrice: 155.00,
+    mrp: 204.50,
+    salePrice: 180.00,
+    rackLocation: 'Rack B - Shelf 2',
+    isActive: true,
+    createdAt: '2024-04-20T10:00:00Z',
+  },
+
+  // Medicine 3: Pan-D Capsule (Gastro)
+  {
+    id: 5,
+    batchNumber: 'PAN-2025-C88',
+    medicineId: 3,
+    medicineName: 'Pan-D Capsule',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2025-01-20',
+    expiryDate: addDays(500), // Healthy
+    initialQuantity: 120,
+    currentQuantity: 94,
+    purchasePrice: 180.00,
+    mrp: 238.00,
+    salePrice: 225.00,
+    rackLocation: 'Rack A - Shelf 3',
+    isActive: true,
+    createdAt: '2025-01-25T14:00:00Z',
+  },
+
+  // Medicine 4: Glycomet-GP 1 (Diabetes - Low Stock)
+  {
+    id: 6,
+    batchNumber: 'GLY-2024-M09',
+    medicineId: 4,
+    medicineName: 'Glycomet-GP 1 Tablet',
+    supplierId: 3,
+    supplierName: 'MedCare Drug Logistics',
+    manufactureDate: '2024-08-15',
+    expiryDate: addDays(280),
+    initialQuantity: 60,
+    currentQuantity: 5, // LOW STOCK: Only 5 remaining (min is 35)
+    purchasePrice: 105.00,
+    mrp: 142.50,
+    salePrice: 135.00,
+    rackLocation: 'Rack C - Shelf 1',
+    isActive: true,
+    createdAt: '2024-09-01T10:00:00Z',
+  },
+
+  // Medicine 5: Telma 40 (Cardiac)
+  {
+    id: 7,
+    batchNumber: 'TEL-2025-T44',
+    medicineId: 5,
+    medicineName: 'Telma 40 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2025-03-01',
+    expiryDate: addDays(600), // Healthy
+    initialQuantity: 100,
+    currentQuantity: 82,
+    purchasePrice: 195.00,
+    mrp: 260.00,
+    salePrice: 245.00,
+    rackLocation: 'Rack C - Shelf 2',
+    isActive: true,
+    createdAt: '2025-03-05T09:30:00Z',
+  },
+
+  // Medicine 6: Montair-LC (Respiratory - Warning expiry)
+  {
+    id: 8,
+    batchNumber: 'MON-2024-L02',
+    medicineId: 6,
+    medicineName: 'Montair-LC Tablet',
+    supplierId: 2,
+    supplierName: 'Apex Health Supply Chain Ltd.',
+    manufactureDate: '2024-07-01',
+    expiryDate: addDays(75), // ATTENTION EXPIRY: 75 days left
+    initialQuantity: 150,
+    currentQuantity: 44,
+    purchasePrice: 260.00,
+    mrp: 345.00,
+    salePrice: 325.00,
+    rackLocation: 'Rack B - Shelf 1',
+    isActive: true,
+    createdAt: '2024-07-15T11:00:00Z',
+  },
+
+  // Medicine 7: Azithral 500 (EXPIRED batch)
+  {
+    id: 9,
+    batchNumber: 'AZI-2023-E99',
+    medicineId: 7,
+    medicineName: 'Azithral 500 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2023-08-01',
+    expiryDate: addDays(-14), // EXPIRED: 14 days ago!
+    initialQuantity: 40,
+    currentQuantity: 6,
+    purchasePrice: 98.00,
+    mrp: 132.00,
+    salePrice: 125.00,
+    rackLocation: 'Quarantine Rack - Q1',
+    isActive: false,
+    createdAt: '2023-08-20T10:00:00Z',
+  },
+  {
+    id: 10,
+    batchNumber: 'AZI-2025-A01',
+    medicineId: 7,
+    medicineName: 'Azithral 500 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2025-01-15',
+    expiryDate: addDays(550), // Healthy
+    initialQuantity: 80,
+    currentQuantity: 58,
+    purchasePrice: 98.00,
+    mrp: 132.00,
+    salePrice: 125.00,
+    rackLocation: 'Rack B - Shelf 3',
+    isActive: true,
+    createdAt: '2025-01-20T12:00:00Z',
+  },
+
+  // Medicine 8: Becosules Z
+  {
+    id: 11,
+    batchNumber: 'BEC-2025-Z18',
+    medicineId: 8,
+    medicineName: 'Becosules Z Capsule',
+    supplierId: 3,
+    supplierName: 'MedCare Drug Logistics',
+    manufactureDate: '2025-02-10',
+    expiryDate: addDays(420),
+    initialQuantity: 200,
+    currentQuantity: 168,
+    purchasePrice: 38.00,
+    mrp: 52.50,
+    salePrice: 48.00,
+    rackLocation: 'Rack D - Shelf 1',
+    isActive: true,
+    createdAt: '2025-02-15T15:00:00Z',
+  },
+
+  // Medicine 9: Betadine 10% Ointment
+  {
+    id: 12,
+    batchNumber: 'BET-2025-O03',
+    medicineId: 9,
+    medicineName: 'Betadine 10% Ointment',
+    supplierId: 4,
+    supplierName: 'National Surgical & Vaccines Depo',
+    manufactureDate: '2025-01-05',
+    expiryDate: addDays(700),
+    initialQuantity: 50,
+    currentQuantity: 38,
+    purchasePrice: 95.00,
+    mrp: 128.00,
+    salePrice: 120.00,
+    rackLocation: 'Rack D - Shelf 3',
+    isActive: true,
+    createdAt: '2025-01-10T10:00:00Z',
+  },
+
+  // Medicine 10: Ascoril D Plus Syrup
+  {
+    id: 13,
+    batchNumber: 'ASC-2025-S77',
+    medicineId: 10,
+    medicineName: 'Ascoril D Plus Syrup',
+    supplierId: 2,
+    supplierName: 'Apex Health Supply Chain Ltd.',
+    manufactureDate: '2025-02-15',
+    expiryDate: addDays(360),
+    initialQuantity: 60,
+    currentQuantity: 42,
+    purchasePrice: 102.00,
+    mrp: 138.00,
+    salePrice: 130.00,
+    rackLocation: 'Rack B - Shelf 4',
+    isActive: true,
+    createdAt: '2025-02-20T10:00:00Z',
+  },
+
+  // Medicine 11: Shelcal 500
+  {
+    id: 14,
+    batchNumber: 'SHE-2025-T09',
+    medicineId: 11,
+    medicineName: 'Shelcal 500 Tablet',
+    supplierId: 1,
+    supplierName: 'Metro Pharma Wholesale Distributors',
+    manufactureDate: '2025-01-22',
+    expiryDate: addDays(480),
+    initialQuantity: 150,
+    currentQuantity: 115,
+    purchasePrice: 98.00,
+    mrp: 131.50,
+    salePrice: 122.00,
+    rackLocation: 'Rack D - Shelf 2',
+    isActive: true,
+    createdAt: '2025-01-28T16:00:00Z',
+  },
+
+  // Medicine 12: Candid Dusting Powder
+  {
+    id: 15,
+    batchNumber: 'CAN-2025-P22',
+    medicineId: 12,
+    medicineName: 'Candid Dusting Powder',
+    supplierId: 2,
+    supplierName: 'Apex Health Supply Chain Ltd.',
+    manufactureDate: '2025-02-25',
+    expiryDate: addDays(650),
+    initialQuantity: 40,
+    currentQuantity: 28,
+    purchasePrice: 130.00,
+    mrp: 175.00,
+    salePrice: 165.00,
+    rackLocation: 'Rack E - Shelf 1',
+    isActive: true,
+    createdAt: '2025-03-01T11:00:00Z',
+  },
+];
