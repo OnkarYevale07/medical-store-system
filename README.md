@@ -1,59 +1,215 @@
-# MedicalStoreSystem
+# 🏥 MediStore — Medical Store Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0.
+> **Development Note:** This application was designed and developed in approximately **3–4 hours** using **Angular** and **Antigravity IDE**, with a focus on modern frontend architecture, reusable components, responsive UI, and production-ready coding practices.
 
-## Development server
+## 🚀 About the Project
 
-To start a local development server, run:
+**MediStore** is a modern Medical Store Management System frontend designed to support the day-to-day operations of a pharmacy/medical store.
 
-```bash
-ng serve
+The application is currently focused on the **frontend implementation**. Backend APIs and database integration will be developed as a subsequent phase.
+
+The project is being developed with a scalable architecture so that the frontend can later be seamlessly integrated with a **.NET Web API backend**.
+
+## ⚡ Development Approach
+
+This project was built as an accelerated development exercise using **Antigravity IDE** as an AI-assisted development environment.
+
+Despite the short initial development window of approximately **3–4 hours**, the project follows structured frontend engineering principles rather than being a simple prototype.
+
+The focus was on:
+
+* Feature-based Angular architecture
+* Reusable UI components
+* Strong TypeScript typing
+* Responsive design
+* Maintainable code structure
+* API-ready service architecture
+* Modern Angular patterns
+* Scalable application structure
+* Consistent UI/UX
+* Clean separation of concerns
+
+> **Note:** The 3–4 hour timeline refers to the initial frontend development/build phase. The application is an ongoing project and will continue to evolve with additional features, testing, backend integration, security, and deployment improvements.
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+* **Angular** — Modern component-based frontend framework
+* **TypeScript** — Strongly typed application development
+* **Tailwind CSS** — Utility-first responsive styling
+* **RxJS** — Reactive programming and asynchronous data handling
+* **Angular Signals** — Reactive state management where appropriate
+* **Angular Router** — Feature-based routing and lazy loading
+* **Angular Reactive Forms** — Typed and validated forms
+* **Angular Material** — Selected UI components where appropriate
+* **Lucide Icons** — Modern icon system
+
+### Development
+
+* **Antigravity IDE** — AI-assisted development environment
+* **Git & GitHub** — Version control and source management
+* **Vercel** — Frontend deployment
+
+## 🧩 Planned Modules
+
+The application is being designed around the following modules:
+
+* 📊 Dashboard
+* 💊 Medicine Management
+* 📦 Inventory Management
+* 🏷️ Batch Management
+* ⏰ Expiry Management
+* ⚠️ Low Stock Alerts
+* 🏭 Supplier Management
+* 🛒 Purchase Orders
+* 🧾 POS / Store Billing
+* 💰 Sales Management
+* 🔄 Sales Returns
+* 👥 Customer Management
+* 🛍️ Online Customer Orders
+* 📋 Prescription Management
+* 🔔 Notifications
+* 📈 Reports & Analytics
+* 👤 User Management
+* 🔐 Roles & Permissions
+* ⚙️ Application Settings
+
+## 🏗️ Architecture
+
+The frontend follows a **feature-based Angular architecture** with clear separation between UI, state, services, and domain models.
+
+```text
+Angular Application
+│
+├── Core
+│   ├── Authentication
+│   ├── Guards
+│   ├── Interceptors
+│   ├── Services
+│   └── Models
+│
+├── Shared
+│   ├── UI Components
+│   ├── Directives
+│   ├── Pipes
+│   └── Validators
+│
+├── Layout
+│   ├── Header
+│   ├── Sidebar
+│   └── Application Shell
+│
+└── Features
+    ├── Dashboard
+    ├── Medicines
+    ├── Inventory
+    ├── Purchases
+    ├── POS
+    ├── Sales
+    ├── Customers
+    ├── Orders
+    ├── Notifications
+    └── Reports
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🔌 API-Ready Architecture
 
-## Code scaffolding
+Although the backend is not implemented yet, the frontend is structured to support future API integration.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Current:
 
-```bash
-ng generate component component-name
+```text
+Component
+    ↓
+Facade / State
+    ↓
+Service
+    ↓
+Mock Data
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Future:
 
-```bash
-ng generate --help
+```text
+Component
+    ↓
+Facade / State
+    ↓
+API Service
+    ↓
+.NET Web API
+    ↓
+Database
 ```
 
-## Building
+This approach allows the frontend to be developed independently while keeping the architecture ready for the future backend implementation.
 
-To build the project run:
+## 🎯 Future Backend Stack
 
-```bash
-ng build
-```
+The planned backend will be developed using:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+* ASP.NET Core Web API
+* C#
+* Clean Architecture
+* Entity Framework Core
+* SQL Server
+* JWT Authentication
+* Role-Based Authorization
+* FluentValidation
+* Serilog
+* Redis
+* Background Jobs
+* Swagger / OpenAPI
 
-## Running unit tests
+The backend will eventually provide the authoritative business rules for inventory, batches, FEFO, sales, orders, authentication, authorization, and other domain operations.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 📌 Project Status
 
-```bash
-ng test
-```
+**Current Status: 🚧 Frontend Development**
 
-## Running end-to-end tests
+| Area                | Status |
+| ------------------- | ------ |
+| Angular Setup       | ✅      |
+| Tailwind CSS        | ✅      |
+| Application Shell   | ✅      |
+| Responsive UI       | ✅      |
+| Dashboard           | 🚧     |
+| Medicine Management | 🚧     |
+| Inventory           | 🚧     |
+| POS                 | 🚧     |
+| Online Orders       | 🚧     |
+| Notifications       | 🚧     |
+| Reports             | 🚧     |
+| Backend API         | 🔜     |
+| Database            | 🔜     |
+| Authentication API  | 🔜     |
+| Automated Testing   | 🔜     |
+| CI/CD               | 🔜     |
 
-For end-to-end (e2e) testing, run:
+## 💡 Why This Project?
 
-```bash
-ng e2e
-```
+This project is being developed as a practical demonstration of building a **real-world enterprise-style Angular application** rather than a collection of isolated CRUD screens.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The primary goals are to demonstrate:
 
-## Additional Resources
+* Modern Angular development
+* Frontend architecture
+* TypeScript best practices
+* Component design
+* State management
+* Responsive UI development
+* API integration patterns
+* Scalable feature organization
+* Enterprise application patterns
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+### ⚡ Built Fast. Designed to Scale.
+
+**Initial frontend development:** ~3–4 hours
+**Technology:** Angular + TypeScript + Tailwind CSS
+**AI-assisted development:** Antigravity IDE
+**Deployment:** Vercel
+
+> This project is actively evolving. The current implementation represents the frontend foundation, with backend APIs, database integration, authentication, testing, and additional enterprise capabilities planned for subsequent development phases.
